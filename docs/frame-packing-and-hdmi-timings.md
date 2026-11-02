@@ -1,15 +1,15 @@
-# Visual Guide to Stereo Frame Packing and HDMI Signal Timings
+# Visual Guide to Stereo Frame Packing and [HDMI®](https://www.hdmi.org/resource/brand) Signal Timings
 
-This reference document details the video timing structures, framebuffer layouts, and wire-level transmission formats defined by HDMI 1.4a/1.4b and CTA-861 for stereoscopic 3D delivery.
+This reference document details the video timing structures, framebuffer layouts, and wire-level transmission formats defined by HDMI® 1.4a/1.4b and CTA-861 for stereoscopic 3D delivery.
 It provides both universal ASCII/Unicode diagrams and enhanced Mermaid diagrams.
 
-For the separate interaction between these stereo timings, bits per component, chroma formats and link rate, see [Stereo 3D plus Deep Color on HDMI](stereo-deep-colour-link-budget.md).
+For the separate interaction between these stereo timings, bits per component, chroma formats and link rate, see [Stereo 3D plus Deep Color on HDMI®](stereo-deep-colour-link-budget.md).
 
 ---
 
-## 1. Overview of HDMI 1.4 Stereoscopic Structures
+## 1. Overview of HDMI® 1.4 Stereoscopic Structures
 
-HDMI 1.4 specifies how stereoscopic 3D frame layouts cross the digital video link: eight structures, each named by a four-bit `3D_Structure` code.
+HDMI® 1.4 specifies how stereoscopic 3D frame layouts cross the digital video link: eight structures, each named by a four-bit `3D_Structure` code.
 They differ in how much of each eye survives the trip.
 
 ```
@@ -46,11 +46,11 @@ graph TD
     E --> E2[L + depth + graphics + graphics-depth - Code 5]
 ```
 
-Mainline Linux creates display modes only for frame packing, top-and-bottom and side-by-side half; the other structures are defined in its HDMI code but not offered as modes.
+Mainline Linux creates display modes only for frame packing, top-and-bottom and side-by-side half; the other structures are defined in its HDMI® code but not offered as modes.
 
 ---
 
-## 2. HDMI Frame Packing Structure (Code 0)
+## 2. HDMI® Frame Packing Structure (Code 0)
 
 Frame packing combines the Left Eye frame and Right Eye frame into a single oversized vertical raster, separated by the active space the specification defines: the vertical blanking of one 2D frame, carried inside the active picture.
 
@@ -158,7 +158,7 @@ block-beta
 Line alternative (Code 2) carries the left and right eyes on alternating lines.
 It is a signal structure, not to be confused with a passive (film-patterned retarder) panel's own row interleaving, which the display performs internally from whatever structure arrives.
 
-Column interleaving is not an HDMI `3D_Structure`.
+Column interleaving is not an HDMI® `3D_Structure`.
 It is `frame_packing_arrangement_type` 1 in the H.264 SEI vocabulary: an example of two standards using different format lists that must not be merged.
 
 ```
@@ -170,9 +170,9 @@ It is `frame_packing_arrangement_type` 1 in the H.264 SEI vocabulary: an example
 
 ---
 
-## 4. HDMI Vendor-Specific InfoFrame (VSIF) Signalling
+## 4. HDMI® Vendor-Specific InfoFrame (VSIF) Signalling
 
-An HDMI sink is told to interpret a compatible video timing as 3D by a Vendor-Specific InfoFrame (VSIF) whose PB4 announces a 3D format.
+An HDMI® sink is told to interpret a compatible video timing as 3D by a Vendor-Specific InfoFrame (VSIF) whose PB4 announces a 3D format.
 Whether it switches automatically still depends on the sink, the timing and its advertised capabilities.
 The layout below is the one Linux packs (`hdmi_vendor_infoframe_pack_only()` in `drivers/video/hdmi.c`):
 
@@ -210,10 +210,10 @@ HDMI_VIC 1, not 3D:     81 01 05 49 03 0C 00 20 01
 The OUI goes on the wire least significant byte first, which is why 0x000C03 reads `03 0C 00`.
 Side-by-side half is the only defined structure that carries the extra 3D_Ext_Data byte, so it alone has payload length 6.
 
-This is the HDMI 1.4 VSIF, identified by the HDMI Licensing OUI 0x000C03.
+This is the HDMI® 1.4 VSIF, identified by the HDMI Licensing OUI 0x000C03.
 The HDMI Forum's own VSIF reuses InfoFrame type 0x81 under a different OUI, 0xC45DD8, for later features; Linux defines the two separately (`HDMI_IEEE_OUI` and `HDMI_FORUM_IEEE_OUI` in `include/linux/hdmi.h`), and a packet of one generation must never be read as the other.
 
-The VSIF is defined in section 8.2.3 of the HDMI specification, which in 1.4a also absorbed the 3D structures first published in Appendix H.
+The VSIF is defined in section 8.2.3 of the HDMI® specification, which in 1.4a also absorbed the 3D structures first published in Appendix H.
 That section number comes from the specification's revision history; the full text is licensed by HDMI Licensing and was not read for this guide, so the byte layout above rests on the Linux implementation.
 
 [`verify_hdmi14_vsif.py`](../.github/scripts/verify_hdmi14_vsif.py) checks this section: it packs every structure and every 3D_Ext_Data value, confirms each packet above byte for byte against values worked out by hand, rejects corrupted checksums, mismatched lengths, reserved codes and HDMI Forum packets, and recomputes the frame-packing rasters in section 5 from the 2D timings in Linux's CTA-861 table.
@@ -239,15 +239,15 @@ sequenceDiagram
 
 ## 5. Common Signal Examples
 
-| Mode | HDMI Code | Horizontal Active | Vertical Active | Vertical Blanking / Gap | Frame Rate |
+| Mode | HDMI® Code | Horizontal Active | Vertical Active | Vertical Blanking / Gap | Frame Rate |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1080p Frame Packing | 0 | 1920 px | 2205 lines | 45 lines gap (VTOTAL 2250) | 23.976 / 24 Hz |
 | 720p Frame Packing | 0 | 1280 px | 1470 lines | 30 lines gap (VTOTAL 1500) | 50 / 59.94 / 60 Hz |
 | Side-by-Side Half | 8 | 1920 px | 1080 lines | Standard VBLANK | 50 / 59.94 / 60 Hz |
 | Top-and-Bottom | 6 | 1920 px | 1080 lines | Standard VBLANK | 24 / 50 / 60 Hz |
 
-These are common CTA/HDMI examples, not a universal promise that every sink accepts every row.
-The mandatory HDMI 1.4a baseline and any additional combinations declared by the sink's EDID decide the actual mode set.
+These are common CTA/HDMI® examples, not a universal promise that every sink accepts every row.
+The mandatory HDMI® 1.4a baseline and any additional combinations declared by the sink's EDID decide the actual mode set.
 
 ---
 
@@ -256,3 +256,5 @@ The mandatory HDMI 1.4a baseline and any additional combinations declared by the
 - HDMI Licensing, LLC, *HDMI Specification Version 1.4a* (2010) and *1.4b* (2011).
 - CTA-861-G, *A DTV Profile for Uncompressed High Speed Digital Interfaces*, Consumer Technology Association.
 - Linux kernel: [`drivers/video/hdmi.c`](https://github.com/torvalds/linux/blob/master/drivers/video/hdmi.c) (InfoFrame packing), [`drivers/gpu/drm/drm_edid.c`](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/drm_edid.c) (3D modes from the EDID), [`include/linux/hdmi.h`](https://github.com/torvalds/linux/blob/master/include/linux/hdmi.h) (structure codes).
+
+HDMI®, HDMI® High-Definition Multimedia Interface and the HDMI® Logo are trademarks or registered trademarks of HDMI Licensing Administrator, Inc.

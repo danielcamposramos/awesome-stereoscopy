@@ -27,7 +27,7 @@ Page numbers refer to the downloaded 25-page PDF; timestamps refer to the downlo
 | 17 | Distinguish multifocal, light-field and holographic wavefront methods; none is limited only by compute and SLM étendue. |
 | 19 | Light not reaching the eye is not necessarily absorbed as heat inside the headset. Distinguish reflection, leakage and absorption. |
 | 20–22 | Label ideal, prototype and projected efficiency separately. `B` is magnetic flux density; `V(λ)BL` is rotation angle. Zero or undetectable ghosting must have a configuration and detection limit. |
-| 23 | Replace fixed SBS→barrier, TaB→FPR, frame-packing→shutter/VR mappings. An HDMI layout is not a mandate for the sink's internal display architecture. |
+| 23 | Replace fixed SBS→barrier, TaB→FPR, frame-packing→shutter/VR mappings. An [HDMI®](https://www.hdmi.org/resource/brand) layout is not a mandate for the sink's internal display architecture. |
 | 25 | Faraday rotation can improve an optical loss budget; it does not itself fix VAC. |
 
 The public shell described a 24-slide path; the downloaded PDF contains 25 pages.
@@ -37,9 +37,9 @@ Use actual exported page counts when recording a version.
 
 **Stereoscopic Systems and Optics Diagram:** regenerate rather than use as an engineering diagram.
 It labels top-and-bottom with code 4 and SBS-half with code 6.
-The correct HDMI structure values are:
+The correct HDMI® structure values are:
 
-| HDMI structure | Wire code |
+| HDMI® structure | Wire code |
 |---|---:|
 | Frame packing | 0 |
 | Field alternative | 1 |
@@ -84,9 +84,11 @@ The podcast's conversational first-person examples are generated narration, not 
 The reviewed CSV keeps all 117 records and original numeric source markers.
 Three ITU names contained an unquoted comma, shifting their semantic columns; those records are repaired.
 The `st3d` row now separates its `uint8` syntax from sample colour depth and includes all five layouts defined by the [Google RFC](https://github.com/google/spatial-media/blob/master/docs/spherical-video-v2-rfc.md).
-MVC is separated from HDMI transport, FPR resolution is qualified, and the HDR and H.264 hardware claims are bounded.
+MVC is separated from HDMI® transport, FPR resolution is qualified, and the HDR and H.264 hardware claims are bounded.
 Remaining rows are explicitly not fully reviewed; the numbered source markers still lack a recoverable bibliography.
 
 The original report's title promises anaglyph mathematics but mainly presents folded optics.
 Its escaped equations, collapsed tables, ghost-order numbers, TGG constants and exact angle sequences are not suitable as unverified design instructions.
 The [reviewed primer](../../data/notebooklm/folded-optics-reviewed.md) keeps the supported conceptual distinctions and identifies what still needs primary-paper verification; the existing [anaglyph guide](../anaglyph-math-and-matrices.md) is the separate source for actual display/glasses-dependent anaglyph matrices.
+
+HDMI®, HDMI® High-Definition Multimedia Interface and the HDMI® Logo are trademarks or registered trademarks of HDMI Licensing Administrator, Inc.

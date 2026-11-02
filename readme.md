@@ -9,7 +9,7 @@ This list collects what that history produced and what still works: the encoding
 
 **Start with:** [Players and viewers](#players-and-viewers) · [Displays decide the format](#displays-decide-the-format) · [How stereo is stored](#how-stereo-is-stored) · [Standards and specifications](#standards-and-specifications)
 
-*The arithmetic and signal layouts behind the entries (anaglyph matrices, frame packing and HDMI timings, camera geometry, VR to a 3D display) are drawn out in [the deep dives](docs/README.md).*
+*The arithmetic and signal layouts behind the entries (anaglyph matrices, frame packing and [HDMI®](https://www.hdmi.org/resource/brand) timings, camera geometry, VR to a 3D display) are drawn out in [the deep dives](docs/README.md).*
 
 *AI was leveraged as a partner in the development of this work: [more information here](PROVENANCE.md).*
 
@@ -251,13 +251,13 @@ Nothing is estimated and no depth is guessed.
 That is the difference between this and the 2D-to-3D conversion further up the list, and it is why a driver could deliver real parallax in games written years earlier by people who had never thought about stereo.
 Perspective projection, which computer graphics inherited from the Renaissance, was always an attempt to put depth on a flat surface; binocular disparity is the one depth cue it cannot fake, and rendering twice is the whole of the fix.
 
-- [Nvidia 3D Vision](https://en.wikipedia.org/wiki/Nvidia_3D_Vision) - Active-shutter kit and driver that rendered existing games in stereo. Its 3DTV Play half sent that stereo to a 3D television over [HDMI 1.4](https://en.wikipedia.org/wiki/HDMI) as frame packing, the same frame packing the set auto-detects, so a GeForce card drove the TV straight from the PC using the set's own glasses. Discontinued in 2019.
+- [Nvidia 3D Vision](https://en.wikipedia.org/wiki/Nvidia_3D_Vision) - Active-shutter kit and driver that rendered existing games in stereo. Its 3DTV Play half sent that stereo to a 3D television over [HDMI® 1.4](https://en.wikipedia.org/wiki/HDMI) as frame packing, the same frame packing the set auto-detects, so a GeForce card drove the TV straight from the PC using the set's own glasses. Discontinued in 2019.
 - [iZ3D](https://en.wikipedia.org/wiki/IZ3D) - The vendor-neutral alternative: a dual-LCD monitor with passive glasses and a driver that worked on AMD and Nvidia alike, at a time when stereo was being locked to one GPU vendor. Contemporary reviews describe what that actually meant to use: [Ubergizmo](https://www.ubergizmo.com/2008/03/iz3d-22-lcd-monitor-review/) on the bulk of two stacked panels and the setup, [Digital Reviews Network](https://www.digitalreviews.net/reviews/reviews-archives/iz3d-gaming-monitor-reviewed/) on the polarization, the washed-out 2D mode and imperfect eye separation. The company folded around 2012, and then did the opposite of what this era's software usually does: the original developers released the driver's source code under the MIT licence, kept at [bo3b/iZ3D](https://github.com/bo3b/iZ3D): "generously provided to us by Vadim and crew", as that repository puts it, with the stated goal of replacing 3D Vision with something non-proprietary.
 - [TriDef 3D](https://roadtovr.com/ddd-release-beta-tridef-3d-drivers-with-experiemental-oculus-rift-support/) - The third driver of the era, from **DDD Group** ("Dynamic Digital Depth", the "DDD" mark). TriDef Ignition injected stereo into DirectX games the same way iZ3D did, powered AMD's HD3D, shipped in Acer, Lenovo and Samsung notebooks, and reached the VR wave with experimental Oculus Rift support. A dead product now documented by its [archived site](https://web.archive.org/web/20171001060410/https://www.tridef.com/), a community [game-profile library](https://github.com/drowhunter/TridefProfiles), and a [PCGamingWiki glossary entry](https://www.pcgamingwiki.com/wiki/Glossary:TriDef_3D).
 - [Nvidia 3D Vision Vs. AMD HD3D: 18 Games, Evaluated](https://www.tomshardware.com/reviews/tridef-stereoscopic-3d-gaming,3019.html) - Tom's Hardware, 2011, twenty-two pages: the era's most thorough test of whether these drivers actually delivered, title by title, with the verdicts buyers had no other way to obtain, which games were excellent, which were "not recommended", and which broke under DirectX 11. It also states the buying reality plainly: an AMD user needed "a TriDef or iZ3D 3D middleware game driver (or both)", because the stereo layer was middleware you bought separately. The live copy now sits behind a membership wall, and its [first page had never been archived by anyone](https://web.archive.org/web/20260919071832/https://www.tomshardware.com/reviews/tridef-stereoscopic-3d-gaming,3019-1.html) until September 2026.
 - [wiz3D](https://github.com/effcol/wiz3D) - "We See 3D", the living continuation of that source: a universal stereo wrapper for DirectX 7-11 and OpenGL, LGPL-2.1, under active development in 2026. It replaces iZ3D's kernel-level hooks with a proxy DLL, needs no proprietary driver or kernel component, outputs side-by-side, top-and-bottom and anaglyph, and re-enables the stereo paths already sitting unused inside games that shipped with AMD HD3D or 3D Vision support. The vendor-neutral idea outliving both vendors' own implementations.
 - [VR Stereo Spectator](https://github.com/danielcamposramos/sony-bravia-linux/tree/main/tools/vr-stereo-spectator) - The other route to the same goal, 2026: a replacement `sourcevr.so` for Half-Life 2 that implements Valve's own VR interface for a 3D television instead of a headset. The game's VR mode already renders both eyes, so the module supplies off-axis eyes sharing one window at the screen plane, packs them side by side or top and bottom, puts the HUD, crosshair and menus on a 2D layer at zero parallax, and lets the game's view replace head tracking; shadows, lighting and effects come out right in each eye because the engine draws each eye itself, where a wrapper must reconstruct them. On Linux it runs through [DXVK](https://github.com/doitsujin/dxvk), the Vulkan implementation of Direct3D 9 that Half-Life 2 uses with `-vulkan` (its OpenGL path crashed in VR mode), and it played through saves and level transitions on two Sony 3D sets in September 2026. For screens with no 3D mode, a [gamescope effect](https://github.com/danielcamposramos/sony-bravia-linux/tree/main/tools/vr-stereo-spectator/anaglyph) turns its side-by-side output into red/cyan anaglyph, with one matrix for CRT phosphors and one for modern LCD panels. Its [formula](https://github.com/danielcamposramos/sony-bravia-linux/blob/main/tools/vr-stereo-spectator/FORMULA.md) lists what any VR engine needs to change to drive a 3D display: the counterpart for VR games of what wiz3D does for games that never had a VR mode.
-- [VRto3D](https://github.com/oneup03/VRto3D) - A third route, LGPL-3.0, actively maintained (latest release V5.0.0, July 2026): an OpenVR driver, rather than a per-game wrapper or a single engine's own VR mode, that presents a 3D TV, projector, passive or interlaced panel, glasses-free SR display or shutter glasses to SteamVR as if it were a headset, so any VR-capable game renders straight to it. Repacks the same internal side-by-side frame as side-by-side, top-and-bottom, HDMI 1.4 frame packing, row/column interleaved, checkerboard, several anaglyph pairs or a LeiaSR weave, depending on the display. Runs on Windows and, for most output modes, natively on Linux.
+- [VRto3D](https://github.com/oneup03/VRto3D) - A third route, LGPL-3.0, actively maintained (latest release V5.0.0, July 2026): an OpenVR driver, rather than a per-game wrapper or a single engine's own VR mode, that presents a 3D TV, projector, passive or interlaced panel, glasses-free SR display or shutter glasses to SteamVR as if it were a headset, so any VR-capable game renders straight to it. Repacks the same internal side-by-side frame as side-by-side, top-and-bottom, HDMI® 1.4 frame packing, row/column interleaved, checkerboard, several anaglyph pairs or a LeiaSR weave, depending on the display. Runs on Windows and, for most output modes, natively on Linux.
 - [Multiple buffering](https://en.wikipedia.org/wiki/Multiple_buffering) - Quad buffering, the API-level mechanism stereo rendering depends on.
 
 ### Consoles
@@ -269,7 +269,7 @@ Perspective projection, which computer graphics inherited from the Renaissance, 
 - [Xbox 360](https://en.wikipedia.org/wiki/Xbox_360) - The other side of that generation: stereo games shipped as half-resolution side-by-side inside an ordinary 720p frame, until a 2011 update adopted the same oversized-buffer trick for full 720p per eye ([The Register](https://www.theregister.com/2011/05/24/microsoft_xbox_goes_3d/)).
 
 **The PS3 did frame packing by hand.**
-Its HDMI output is 1.3a, a version that predates 3D, so the console emulates two of the HDMI 1.4 3D modes and renders stereo games into an oversized 1280×1470 buffer: two 720p eyes with thirty blank rows between them, which is frame packing built by the application rather than the port.
+Its HDMI® output is 1.3a, a version that predates 3D, so the console emulates two of the HDMI® 1.4 3D modes and renders stereo games into an oversized 1280×1470 buffer: two 720p eyes with thirty blank rows between them, which is frame packing built by the application rather than the port.
 Movies used the other mode, 1080p at 24Hz.
 Developers could drop to narrower buffers for performance, and the eye pair travelled together in one frame either way: the same arrangement the television has to be told about, a decade before the same argument had to be had with media players.
 
@@ -361,7 +361,7 @@ The print counterpart to a polarised cinema: in the Second World War, stereo aer
 The broadcast era's compromise, and still the most common layout in the wild.
 
 **Frame packing.**
-Both views at full resolution in one coded frame, as HDMI 1.4 and Blu-ray 3D carry them.
+Both views at full resolution in one coded frame, as HDMI® 1.4 and Blu-ray 3D carry them.
 
 **Row and column interleaving.**
 Alternate lines or columns per eye, matching passive polarised and parallax-barrier panels directly.
@@ -580,7 +580,7 @@ Genesis Plus GX does not implement SegaScope and halves the frame rate instead.
 The long-running [PCSX2 request](https://github.com/pcsx2/pcsx2/issues/1461) ran from 2016 to 2022 and turned largely on what the stereo driver of the day required, including that Direct3D 11 titles could not be made to work in windowed mode at all.
 
 One practical note for anyone trying this on a 3D television: every mode above produces correctly packed stereo and none of them tells the set what it is sending.
-The television will show a side-by-side pair as two flat images until 3D is switched on by hand, because over HDMI the layout is announced in an InfoFrame that emulators do not emit and desktop operating systems do not expose.
+The television will show a side-by-side pair as two flat images until 3D is switched on by hand, because over HDMI® the layout is announced in an InfoFrame that emulators do not emit and desktop operating systems do not expose.
 The pixels are right and the signalling is missing, which is the same shape as the frame-packing problem described further up this list.
 
 ### Source ports that draw their own stereo
@@ -677,24 +677,24 @@ Keep the image readable flat, because some of your audience will always see it t
 - [Matroska element specification](https://www.matroska.org/technical/elements.html) - Defines `StereoMode`, the container-level 3D flag and its value table.
 - [IANA Matroska registry](https://www.iana.org/assignments/matroska) - Assigned StereoMode 15 through 20 for packed picture-and-depth layouts on 26 October 2026, after Track Plane Types 3 through 5 for separate depth tracks on 20 October. Both cite [stereo-layer v1.9.0](https://github.com/Sparky-OS/stereo-layer/blob/v1.9.0/docs/depth-marks.md); allocation does not establish reader support. Disclosure: Daniel, who maintains this list, is the change controller.
 - [CIPA standards](https://www.cipa.jp/e/std/std-sec.html) - Publishes DC-007, the Multi-Picture Format that defines MPO, currently at edition DC-007-Translation-2026; and DC-006, the Stereo Still Image Format for Digital Cameras, first published 2008 and revised as DC-006-Translation-2021. The PDFs sit behind a disclaimer page rather than a direct link, which is why this entry cites the standards list itself.
-- [Khronos Vulkan registry: `VK_NV_display_stereo`](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_NV_display_stereo.html) - An NVIDIA instance extension, registered November 2024, for applications that create a swapchain straight on a display through `VK_KHR_display` rather than through a windowing system: it lets such an application pick a display's stereo type itself, which matters for HDMI 3D because only some of a sink's display modes carry a stereo structure. Not a route into an ordinary windowed Vulkan application's stereo output.
+- [Khronos Vulkan registry: `VK_NV_display_stereo`](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_NV_display_stereo.html) - An NVIDIA instance extension, registered November 2024, for applications that create a swapchain straight on a display through `VK_KHR_display` rather than through a windowing system: it lets such an application pick a display's stereo type itself, which matters for HDMI® 3D because only some of a sink's display modes carry a stereo structure. Not a route into an ordinary windowed Vulkan application's stereo output.
 - [DVB specifications](https://dvb.org/specifications/) - The frame-compatible and service-compatible 3DTV specifications used by broadcasters.
 - [MPEG](https://en.wikipedia.org/wiki/Moving_Picture_Experts_Group) - The video-coding body behind 2D-plus-depth (MPEG-C Part 3). Multiview Video Coding (MVC) and MV-HEVC were joint work with ITU-T's VCEG, through the JVT and JCT-3V teams.
 - [Blu-ray 3D](https://en.wikipedia.org/wiki/Blu-ray_3D) - The Blu-ray Disc Association's delivery spec for the 3D disc era. In a [2009 announcement](https://us.blu-raydisc.com/wp-content/uploads/sites/2/2019/09/20090904-IFA-BDA-Press-Release.pdf) the Association said its specification would require 1080p for each eye and called Blu-ray the ideal packaged-media platform for 3D home entertainment. Its successor then severed that path: the Association's own [Ultra HD Blu-ray FAQ](https://us.blu-raydisc.com/blog/fandq/ultra-hd-blu-rays-available-3d/) says simply that the 4K format does not support 3D content. Owners had to choose the old 1080p 3D edition or the new 4K 2D edition; the home format never offered both advances together.
-- [HDMI Forum](https://en.wikipedia.org/wiki/HDMI_Forum) - Custodian of the HDMI specification from 1.4b onward, founded in 2011. The 3D signalling that tells a set which packing is coming down the cable is older: HDMI 1.4 (2009) and 1.4a (2010) were issued by HDMI Licensing for the founding companies, before the Forum existed.
+- [HDMI Forum](https://en.wikipedia.org/wiki/HDMI_Forum) - Custodian of the HDMI® specification from 1.4b onward, founded in 2011. The 3D signalling that tells a set which packing is coming down the cable is older: HDMI® 1.4 (2009) and 1.4a (2010) were issued by HDMI Licensing for the founding companies, before the Forum existed.
 - [SMPTE](https://en.wikipedia.org/wiki/SMPTE) - The cinema and broadcast engineering body behind the professional 3D standards.
 - [Web3D Consortium](https://www.web3d.org/) - The non-profit body behind X3D, VRML's successor for interactive 3D scenes on the web; X3D 4.0 was ratified by ISO/IEC as an International Standard, ISO/IEC 19775-1 ([announcement](https://www.web3d.org/news-story/web3d-consortium-announces-x3d-40-isoiec-standardization-publishing-3d-web)). An X3D scene describes one world, which a viewer can render from two eyes.
 - [3D Consortium](https://www.nttdata.com/global/ja/news/release/2003/030400/) - Founded in March 2003 by Itochu, NTT Data, Sanyo, Sharp and Sony, with some seventy member organisations at launch, to develop and spread 3D display hardware and widen the distribution of 3D content: the Japanese industry organising around stereo six years before *Avatar*. The founding announcement is in Japanese.
 
-### Every HDMI 1.4 stereo structure
+### Every HDMI® 1.4 stereo structure
 
-For visual diagrams, frame raster calculations, and VSIF InfoFrame packet layouts, see the [Visual Guide to Stereo Frame Packing and HDMI Signal Timings](docs/frame-packing-and-hdmi-timings.md).
+For visual diagrams, frame raster calculations, and VSIF InfoFrame packet layouts, see the [Visual Guide to Stereo Frame Packing and HDMI® Signal Timings](docs/frame-packing-and-hdmi-timings.md).
 
-HDMI does not define “3D mode” as one packing.
+HDMI® does not define “3D mode” as one packing.
 Its Vendor-Specific InfoFrame assigns a four-bit `3D_Structure` code to eight layouts.
-The [Linux HDMI definitions](https://github.com/torvalds/linux/blob/master/include/linux/hdmi.h) preserve the complete wire-level list, and the [DRM mode API](https://github.com/torvalds/linux/blob/master/include/drm/drm_modes.h) describes their framebuffer meaning:
+The [Linux HDMI® definitions](https://github.com/torvalds/linux/blob/master/include/linux/hdmi.h) preserve the complete wire-level list, and the [DRM mode API](https://github.com/torvalds/linux/blob/master/include/drm/drm_modes.h) describes their framebuffer meaning:
 
-| HDMI code | structure                             | what crosses the link                                                                 |
+| HDMI® code | structure                             | what crosses the link                                                                 |
 | --------: | :------------------------------------ | :------------------------------------------------------------------------------------ |
 |         0 | frame packing                         | two complete eye frames with the format-defined blanking space between them           |
 |         1 | field alternative                     | left and right views in alternating fields                                            |
@@ -707,7 +707,7 @@ The [Linux HDMI definitions](https://github.com/torvalds/linux/blob/master/inclu
 
 Code 7 and codes 9–15 are reserved. “Full” and “half” describe spatial sampling, not frame rate: a 60 Hz half-SBS frame still contains sixty synchronized eye pairs per second.
 
-HDMI 1.4a also defines a baseline set every 3D implementation can recognize.
+HDMI® 1.4a also defines a baseline set every 3D implementation can recognize.
 The [mainline Linux EDID parser](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/drm_edid.c) carries that mandatory table directly:
 
 | base timing                | mandatory stereo packing      |
@@ -719,30 +719,30 @@ The [mainline Linux EDID parser](https://github.com/torvalds/linux/blob/master/d
 | 1280×720p at 59.94/60 Hz   | frame packing; top-and-bottom |
 
 That table is the interoperability floor, not the ceiling.
-A sink's HDMI Vendor-Specific Data Block can attach structures to additional video timings, which is why real sets may advertise combinations such as 1080p60 SBS-half, 1080p30 frame packing or 720p24 frame packing.
+A sink's HDMI® Vendor-Specific Data Block can attach structures to additional video timings, which is why real sets may advertise combinations such as 1080p60 SBS-half, 1080p30 frame packing or 720p24 frame packing.
 There is therefore no honest universal list of every resolution/layout pair: the complete answer is the eight structures above, the mandatory baseline, and then the per-display EDID.
-HDMI Licensing's [1.4a announcement](https://www.hdmi.org/announce/detail/84) confirms that the revision added mandatory broadcast formats and top-and-bottom, while the public [HDMI 1.4 feature archive](https://www.hdmi.org/download/savefile?bucket=hdmi-web-public&fileKey=Specifications%2F1dot4_feature_archive.pdf) describes dual-stream 1080p and warns that manufacturers need not implement every optional feature.
+HDMI Licensing's [1.4a announcement](https://www.hdmi.org/announce/detail/84) confirms that the revision added mandatory broadcast formats and top-and-bottom, while the public [HDMI® 1.4 feature archive](https://www.hdmi.org/download/savefile?bucket=hdmi-web-public&fileKey=Specifications%2F1dot4_feature_archive.pdf) describes dual-stream 1080p and warns that manufacturers need not implement every optional feature.
 
 There is also a Linux gap hiding in that distinction.
-Mainline defines and can serialize all eight structures into the HDMI InfoFrame, but its EDID mode-creation paths currently instantiate only frame packing, top-and-bottom and side-by-side half.
+Mainline defines and can serialize all eight structures into the HDMI® InfoFrame, but its EDID mode-creation paths currently instantiate only frame packing, top-and-bottom and side-by-side half.
 Field alternative, line alternative, full-SBS and both depth structures are represented in the API yet ignored when parsing the sink's optional 3D structure map.
 That deserves a separate compatibility audit rather than assuming an absent DRM mode means an incapable television.
 
-### Newer HDMI specifications and 3D
+### Newer HDMI® specifications and 3D
 
 Frozen, not removed.
-The stereoscopic framework lives in HDMI 1.4/1.4a (2009/2010) and its last public home is the [HDMI 1.4b 3D document](https://hdmi.org/docs/hdmi14bspecs).
-HDMI 2.0 (2013) kept that entire structure set and added small 3D conveniences such as OSD disparity signalling, but defined no new stereo packing for 4K: no frame-packed 2160p timing was ever standardized, which is why 4K-era 3D sets fell back to half-resolution SBS/TaB or 1080p24 frame packing.
-HDMI 2.1 (2017) dropped the topic from its feature list entirely; the [Forum's own release](https://hdmiforum.org/hdmi-forum-releases-version-2-1-hdmi-specification/) names higher resolutions, Dynamic HDR, eARC, VRR, QMS, QFT and ALLM, and HDMI Licensing's [feature-marketing guidance](https://hdmi.org/blog/detail/139) makes every 2.1 feature optional, with 3D not even on the menu.
-HDMI 2.2 (2025) continues the pattern with bandwidth, not stereo.
+The stereoscopic framework lives in HDMI® 1.4/1.4a (2009/2010) and its last public home is the [HDMI® 1.4b 3D document](https://hdmi.org/docs/hdmi14bspecs).
+HDMI® 2.0 (2013) kept that entire structure set and added small 3D conveniences such as OSD disparity signalling, but defined no new stereo packing for 4K: no frame-packed 2160p timing was ever standardized, which is why 4K-era 3D sets fell back to half-resolution SBS/TaB or 1080p24 frame packing.
+HDMI® 2.1 (2017) dropped the topic from its feature list entirely; the [Forum's own release](https://hdmiforum.org/hdmi-forum-releases-version-2-1-hdmi-specification/) names higher resolutions, Dynamic HDR, eARC, VRR, QMS, QFT and ALLM, and HDMI Licensing's [feature-marketing guidance](https://hdmi.org/blog/detail/139) makes every 2.1 feature optional, with 3D not even on the menu.
+HDMI® 2.2 (2025) continues the pattern with bandwidth, not stereo.
 
 The capability itself never left the wire.
-Later specifications [continue to reference and rely on HDMI 1.4b](https://hdmiforum.org/about/faq/), and the CTA-861 family still defines the Vendor-Specific InfoFrame 3D structure codes, so a modern sink could legally advertise 1.4-style 3D formats in its EDID tomorrow.
+Later specifications [continue to reference and rely on HDMI® 1.4b](https://hdmiforum.org/about/faq/), and the CTA-861 family still defines the Vendor-Specific InfoFrame 3D structure codes, so a modern sink could legally advertise 1.4-style 3D formats in its EDID tomorrow.
 What ended around 2016-2017 is the implementation in consumer panels, not the standard that carries it.
 That asymmetry is this list's argument in one sentence: the pipe was never sealed; the industry simply stopped sending water through it.
 
 The Linux lineage is equally short and recoverable.
-Mainline's HDMI stereoscopy came from Alastair Bridgewater's 2017 nouveau series ([patch 5/6 and discussion](https://lists.freedesktop.org/archives/dri-devel/2017-January/130144.html), [v2 cover letter](https://lists.freedesktop.org/archives/dri-devel/2017-March/137040.html)): his attempt to delete the mandatory-stereo table was dropped after Damien Lespiau cited the HDMI 1.4a "shall support" language, the frame-packing failures were traced to nouveau's own timing, and the merged series fixed them with the `CRTC_STEREO_DOUBLE` transform in `drm_mode_set_crtcinfo()`.
+Mainline's HDMI® stereoscopy came from Alastair Bridgewater's 2017 nouveau series ([patch 5/6 and discussion](https://lists.freedesktop.org/archives/dri-devel/2017-January/130144.html), [v2 cover letter](https://lists.freedesktop.org/archives/dri-devel/2017-March/137040.html)): his attempt to delete the mandatory-stereo table was dropped after Damien Lespiau cited the HDMI® 1.4a "shall support" language, the frame-packing failures were traced to nouveau's own timing, and the merged series fixed them with the `CRTC_STEREO_DOUBLE` transform in `drm_mode_set_crtcinfo()`.
 That 2017 work is why stock nouveau drives a 2011 BRAVIA in full-resolution frame packing today, and its missing counterpart inside amdgpu DC is the open port.
 
 ## Tools
@@ -764,8 +764,8 @@ That 2017 work is why stock nouveau drives a 2011 BRAVIA in full-resolution fram
 - [ExifTool](https://exiftool.org) - Reads and writes the MPO structure, and is the practical way to check whether a file is really a stereo pair.
 - [OpenSpace](https://www.openspaceproject.com) - Open-source (MIT) visualization of the known universe for screens, projector walls and planetarium domes, built for "interactive presentation" to an audience, release 0.22.0 (June 2026). It is built on [SGCT](https://github.com/sgct/sgct), whose configuration file selects side-by-side, top-and-bottom, quad-buffer, checkerboard, interlaced or one of three anaglyph modes, so a presenter can fly a room through space in stereo with no change to the program.
 - [sony-bravia-linux tools](https://github.com/danielcamposramos/sony-bravia-linux/tree/main/tools) - Losslessly injects the frame-packing SEI into existing H.264 files, converts anaglyph back to side-by-side, writes MPO, and indexes a library by stereo format.
-- [HDMI 1.4 3D driver patches](https://github.com/danielcamposramos/sony-bravia-linux/blob/main/docs/upstream/community-hdmi-3d-patches.md) - Hardware-verified kernel patches that un-prune the stereo modes a 3D TV already declares in its own EDID: a six-line `stereo_allowed` opt-in installable on NVIDIA's kernel-open 615.71.09, and an amdgpu backport pair (VSIF emission plus frame-packing scanout) for 7.0-era trees. Written to be applied today, in parallel with the upstream series rather than instead of it; nouveau needs no patch and serves as the control.
-- [Kernel development for old AMD GPUs](https://indico.freedesktop.org/event/12/contributions/545/) - Timur Kristóf (Valve) at XDC 2026 ([slides](https://indico.freedesktop.org/event/12/contributions/545/attachments/380/545/xdc2026_kernel_dev_old_amd_gpus.pdf)): GCN 1.0 and 1.1 Radeons, the Radeon HD 7000 and R9 200 generations sold alongside the 3D televisions, now default to amdgpu and its DC display code instead of the old radeon driver, which lacked atomic modesetting and HDR. HDMI work done in DC, including stereo, now reaches those cards.
+- [HDMI® 1.4 3D driver patches](https://github.com/danielcamposramos/sony-bravia-linux/blob/main/docs/upstream/community-hdmi-3d-patches.md) - Hardware-verified kernel patches that un-prune the stereo modes a 3D TV already declares in its own EDID: a six-line `stereo_allowed` opt-in installable on NVIDIA's kernel-open 615.71.09, and an amdgpu backport pair (VSIF emission plus frame-packing scanout) for 7.0-era trees. Written to be applied today, in parallel with the upstream series rather than instead of it; nouveau needs no patch and serves as the control.
+- [Kernel development for old AMD GPUs](https://indico.freedesktop.org/event/12/contributions/545/) - Timur Kristóf (Valve) at XDC 2026 ([slides](https://indico.freedesktop.org/event/12/contributions/545/attachments/380/545/xdc2026_kernel_dev_old_amd_gpus.pdf)): GCN 1.0 and 1.1 Radeons, the Radeon HD 7000 and R9 200 generations sold alongside the 3D televisions, now default to amdgpu and its DC display code instead of the old radeon driver, which lacked atomic modesetting and HDR. HDMI® work done in DC, including stereo, now reaches those cards.
 - [Fluster](https://github.com/fluendo/fluster) - Fluendo's decoder conformance framework (LGPL-3.0). Its suites include the JCT-VC 3D-HEVC and MV-HEVC conformance bitstreams, so a decoder's multiview support can be checked against the standard's own vectors, through FFmpeg, GStreamer or the reference decoders.
 
 ## Players and viewers
@@ -815,20 +815,20 @@ A compositing desktop draws every window off screen and assembles the screen its
 
 ### Wayland, 2017 and 2026
 
-- [Stereoscopy for Wayland and Weston](https://lists.freedesktop.org/archives/wayland-devel/2017-November/035798.html) - Emmanuel Gil Peyrot's 2017 series at Collabora: a protocol for a surface's stereo layout, and a Weston implementation with HDMI stereo modes. It received no review. Its cover letter already proposed exposing every mode and switching to the best stereo mode only when a client asks for one.
+- [Stereoscopy for Wayland and Weston](https://lists.freedesktop.org/archives/wayland-devel/2017-November/035798.html) - Emmanuel Gil Peyrot's 2017 series at Collabora: a protocol for a surface's stereo layout, and a Weston implementation with HDMI® stereo modes. It received no review. Its cover letter already proposed exposing every mode and switching to the best stereo mode only when a client asks for one.
 - [xx-stereoscopy-v1](https://gitlab.freedesktop.org/wayland/wayland-protocols/-/merge_requests/533) - The same author's protocol, revived in wayland-protocols in September 2026 and open for review.
 
 ### A 2D desktop on a 3D output, today
 
 **One stereo window is enough.**
-HDMI 3D applies to the whole output, but every window does not need two different views.
+HDMI® 3D applies to the whole output, but every window does not need two different views.
 A compositor can keep left-eye and right-eye desktop canvases, duplicate ordinary windows and UI into both at screen depth, and place a stereo application's two buffers at the same logical window rectangle, one per canvas.
 It then packs the two completed canvases once for the television.
 The same contract serves a game or XR runtime supplying two rendered eye surfaces and a video player whose decoder found H.264/H.265 frame-packing SEI or container stereo metadata.
-The Linux work is a way to pair two buffers as one stereo surface, a persistent stereo-intent signal, and the HDMI output backend.
+The Linux work is a way to pair two buffers as one stereo surface, a persistent stereo-intent signal, and the HDMI® output backend.
 
-- [Sparky Stereo OS](https://github.com/Sparky-OS/sparky-stereo-os) - Daniel Ramos's stereo 3D edition of SparkyLinux (Debian 14 "Forky", KDE Plasma), in development, 2026. Programs hand the desktop one full side-by-side picture and each output converts it: HDMI 3D (frame packing, side by side, top and bottom), anaglyph on any monitor, row interleaving and checkerboard, with OpenXR in progress. One mirrored desktop has driven two 3D televisions from two GPUs in two 3D modes at once. The KWin branch and the program branches in this section are its parts.
-- [KWin stereo 3D](https://invent.kde.org/danielcamposramos/kwin/-/blob/stereo3d/STEREO3D.md) - A KWin branch for Sparky Stereo OS, 2026. The display's HDMI 3D modes are chosen in the display settings and the flat desktop is drawn into both eyes, tested on two Sony 3D televisions with amdgpu, NVIDIA's open modules and nouveau; stereo windows marked by a window rule are tested on amdgpu. In its design every program hands over full side by side and every output is a filter at the end. Programs declaring their own stereo work on X11 (OpenGL quad-buffer through Mesa, video through the players: Bino, Kubrick, Krita and Haruna tested), and are in progress on Wayland; virtual 3D modes for ordinary screens (anaglyph, interleaved, checkerboard) are in progress.
+- [Sparky Stereo OS](https://github.com/Sparky-OS/sparky-stereo-os) - Daniel Ramos's stereo 3D edition of SparkyLinux (Debian 14 "Forky", KDE Plasma), in development, 2026. Programs hand the desktop one full side-by-side picture and each output converts it: HDMI® 3D (frame packing, side by side, top and bottom), anaglyph on any monitor, row interleaving and checkerboard, with OpenXR in progress. One mirrored desktop has driven two 3D televisions from two GPUs in two 3D modes at once. The KWin branch and the program branches in this section are its parts.
+- [KWin stereo 3D](https://invent.kde.org/danielcamposramos/kwin/-/blob/stereo3d/STEREO3D.md) - A KWin branch for Sparky Stereo OS, 2026. The display's HDMI® 3D modes are chosen in the display settings and the flat desktop is drawn into both eyes, tested on two Sony 3D televisions with amdgpu, NVIDIA's open modules and nouveau; stereo windows marked by a window rule are tested on amdgpu. In its design every program hands over full side by side and every output is a filter at the end. Programs declaring their own stereo work on X11 (OpenGL quad-buffer through Mesa, video through the players: Bino, Kubrick, Krita and Haruna tested), and are in progress on Wayland; virtual 3D modes for ordinary screens (anaglyph, interleaved, checkerboard) are in progress.
 - [xrdesktop](https://gitlab.freedesktop.org/xrdesktop/xrdesktop) - Collabora's library for XR interaction with traditional desktop compositors: the same desktop windows placed in a headset instead of on a 3D television.
 
 ### Programs made stereo-able, a growing list
@@ -850,7 +850,7 @@ Disclosure: Daniel, who maintains this list, leads this work.
 - [Kubrick, stereo branch](https://invent.kde.org/danielcamposramos/kubrick/-/tree/stereo3d) - The cube drawn once per eye, its background and labels flat.
 - [Spectacle, stereo branch](https://invent.kde.org/danielcamposramos/spectacle/-/tree/stereo3d) - A screenshot of a stereo desktop saved side by side, as JPS or MPO.
 - [KImageFormats, stereo branch](https://invent.kde.org/danielcamposramos/kimageformats/-/tree/stereo3d) - JPS and MPO read and written for every Qt and KDE program.
-- [KScreen, stereo branch](https://invent.kde.org/danielcamposramos/kscreen/-/tree/stereo3d-6.7) - A display's HDMI 3D modes listed with its other modes and labelled, never chosen automatically, through a [stereo libkscreen](https://invent.kde.org/danielcamposramos/libkscreen/-/tree/stereo3d-6.7).
+- [KScreen, stereo branch](https://invent.kde.org/danielcamposramos/kscreen/-/tree/stereo3d-6.7) - A display's HDMI® 3D modes listed with its other modes and labelled, never chosen automatically, through a [stereo libkscreen](https://invent.kde.org/danielcamposramos/libkscreen/-/tree/stereo3d-6.7).
 - [Dolphin, stereo branch](https://invent.kde.org/danielcamposramos/dolphin/-/tree/stereo3d) - Stereo pictures and videos previewed in 3D: thumbnails, the hover tooltip and the information panel, through thumbnailers that keep both views ([KIO](https://invent.kde.org/danielcamposramos/kio/-/tree/stereo3d), [kio-extras](https://invent.kde.org/danielcamposramos/kio-extras/-/tree/stereo3d), [ffmpegthumbs](https://invent.kde.org/danielcamposramos/ffmpegthumbs/-/tree/stereo3d)). On a 2D screen the view is pixel-identical to Dolphin's own.
 - [KIconThemes, stereo branch](https://invent.kde.org/danielcamposramos/kiconthemes/-/tree/stereo3d) - Icon themes that ship a pair for each icon (`X-StereoDirectories`), drawn per eye on a stereo screen and as the plain icon on a 2D one.
 - [stereo-layer](https://github.com/Sparky-OS/stereo-layer) - The shared library behind these programs' pictures and videos: the file's own mark first, then the user's choice, then the picture's shape; a widget layer and a QML item that hand the desktop one full side-by-side declaration.
@@ -915,12 +915,12 @@ On an active-shutter set both are unsqueezed identically, so the choice is mostl
 
 **Full or half?**
 "Frame compatible" (half) exists so a 3D picture fits down a pipe built for 2D: same bitrate, same infrastructure, half the resolution per eye.
-Full frame packing needs a link that knows about 3D, which is what HDMI 1.4 added and what Blu-ray 3D uses with MVC.
+Full frame packing needs a link that knows about 3D, which is what HDMI® 1.4 added and what Blu-ray 3D uses with MVC.
 
 **Does side-by-side halve the frame rate?**
 No. A 1920×1080 half-SBS output at 60 Hz carries sixty complete left/right pairs each second, so both eyes can receive sixty new temporal samples; each view instead loses half its horizontal pixels and is stretched from 960×1080.
 Technical full-SBS would carry two full 1920×1080 views in a 3840×1080 frame and needs a sink and link that advertise enough bandwidth.
-For HDMI 1.4-era televisions the useful gaming trade is often 1280×720 frame packing at 60 pairs per second, which preserves every 720p pixel in both eyes, while 1920×1080 frame packing at 24 pairs per second preserves cinema resolution and cadence but feels visibly slower in an interactive application.
+For HDMI® 1.4-era televisions the useful gaming trade is often 1280×720 frame packing at 60 pairs per second, which preserves every 720p pixel in both eyes, while 1920×1080 frame packing at 24 pairs per second preserves cinema resolution and cadence but feels visibly slower in an interactive application.
 Linux names these as different DRM stereo layouts rather than treating “3D” as one mode.
 
 **What if a display only offers 24p stereo?**
@@ -938,7 +938,7 @@ Row-interleaved assumes the panel filters alternate rows.
 Send it to an active-shutter set and it is just a striped 2D picture.
 
 **Is interlaced 3D worth chasing?**
-Not for any display made since HDMI 1.4.
+Not for any display made since HDMI® 1.4.
 The [mandatory table](#every-hdmi-14-stereo-structure) does include 1080i side-by-side, the broadcast format, but that obligation falls on the display, and every 3D display must also accept progressive frame packing, so nothing that shows 1080i 3D is limited to it.
 Sources are not obliged to send interlaced at all, and the PC drivers no longer do: NVIDIA's [modesetting code](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/main/src/nvidia-modeset/src/nvkms-modepool.c) rejects every interlaced mode, nouveau [switched it off from Volta onward](https://github.com/torvalds/linux/commit/8ba9249396bef37cb68be9e8dee7847f1737db9d) after the display hardware refused it, and amdgpu's display core [never allows it](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c) on any connector.
 Interlace also stops at 1080 lines: none of the 4K or 8K formats in CTA-861 is interlaced, and [Rec.
@@ -1034,7 +1034,7 @@ The optics and the tracking changed; the stereo pair did not.
 
 - [Relativty](https://github.com/relativty/Relativty) - Open hardware, firmware and a SteamVR driver for a DIY stereo headset. The May 2023 build guide separates the PC-connected displays from the Arduino IMU tracker; the basic design tracks rotation, with no built-in controllers.
 - [CNCDan DIY VR](https://github.com/dmcke5/DIY_VR) - Printable headset with adjustable eye spacing, replaceable lenses and STEP assembly models. The repository preserves the Relativty-based V1 and documents V2 with HadesVR firmware, controller support and optional positional tracking through PSMoveServiceEX.
-- [OpenVR Arduino HMD](https://github.com/r57zone/OpenVR-ArduinoHMD) - SteamVR driver pairing an HDMI display with an Arduino rotation tracker. Its Windows-oriented setup documents eye spacing, lens distortion, display placement and per-eye rendering resolution.
+- [OpenVR Arduino HMD](https://github.com/r57zone/OpenVR-ArduinoHMD) - SteamVR driver pairing an HDMI® display with an Arduino rotation tracker. Its Windows-oriented setup documents eye spacing, lens distortion, display placement and per-eye rendering resolution.
 - [Project North Star calibration](https://docs.projectnorthstar.org/project-north-star/calibration/getting-started) - Optical calibration for an open, see-through AR headset: measures the effects of display and reflector placement on each eye's image. Its 2D distortion-map and 3D geometry methods produce different, non-interchangeable calibration files.
 - [DIY VR: How to build your own headset, and why you probably won't want to](https://arstechnica.com/gadgets/2026/10/diy-vr-how-to-build-your-own-headset-and-why-you-probably-wont-want-to/) - Tim Stevens, Ars Technica, 19 October 2026: a Relativty/CNCDan build account covering optics, fragile displays, sensor substitution, calibration and fit; [archived capture](https://web.archive.org/web/20261019211337/https://arstechnica.com/gadgets/2026/10/diy-vr-how-to-build-your-own-headset-and-why-you-probably-wont-want-to/).
 
@@ -1051,10 +1051,10 @@ The optics and the tracking changed; the stereo pair did not.
 - [ARCore SDK](https://github.com/google-ar/arcore-android-sdk) - Google's AR framework for Android.
 
 **From headset eye images back to a 3D television.**
-An XR runtime and an HDMI 3D display want the same two finished eye images but package them differently.
-The missing bridge is an output stage that scales those images into the two halves of a side-by-side or top-and-bottom frame, then requests the matching HDMI stereo mode.
+An XR runtime and an HDMI® 3D display want the same two finished eye images but package them differently.
+The missing bridge is an output stage that scales those images into the two halves of a side-by-side or top-and-bottom frame, then requests the matching HDMI® stereo mode.
 This is already a known composition operation: [wiz3D's open SideBySideOutput](https://github.com/effcol/wiz3D/tree/main/OutputMethods/SideBySideOutput) reads separate left and right Direct3D backbuffers and copies them into horizontal or vertical output rectangles.
-On Linux, a [gamescope](https://github.com/ValveSoftware/gamescope) or Monado output target could perform the same operation (gamescope already carries an OpenVR backend that outputs its session as a VR overlay, cursor included: the reverse direction); full frame packing additionally needs a 1920×2205 two-eye scanout and driver support for doubled HDMI timing.
+On Linux, a [gamescope](https://github.com/ValveSoftware/gamescope) or Monado output target could perform the same operation (gamescope already carries an OpenVR backend that outputs its session as a VR overlay, cursor included: the reverse direction); full frame packing additionally needs a 1920×2205 two-eye scanout and driver support for doubled HDMI® timing.
 The [sony-bravia-linux implementation note](https://github.com/danielcamposramos/sony-bravia-linux/blob/main/docs/dual-surface-hdmi-3d.md) traces that path from compositor surfaces through DRM to the television: SBS/TaB works through the patched AMD path, full 1080p24 frame packing is proven through stock nouveau, and amdgpu's frame-packing timing translation remains the driver boundary.
 For buffer extraction mechanisms, projection matrix formulas, and swapchain composition pipelines, see the [VR-to-3D Display Bridge & Spectator Pipeline Architecture](docs/vr-to-3d-display-pipeline.md).
 
@@ -1135,7 +1135,7 @@ No stereo involved, and the effect on presence is real.
 - [Hyperion](https://github.com/hyperion-project/hyperion.ng) - The open-source implementation, which does the same for any screen and any LED strip, including televisions whose manufacturer never offered it.
 - [WLED](https://github.com/Aircoookie/WLED) - The firmware most of those strips end up running.
 - [Lightpack / Prismatik](https://github.com/psieg/Lightpack) and [Adalight](https://github.com/dmadison/Adalight-FastLED) - The earlier open hardware and sketch that started the do-it-yourself lineage.
-- [Philips Hue](https://en.wikipedia.org/wiki/Philips_Hue) - The commercial route, via its HDMI sync hardware.
+- [Philips Hue](https://en.wikipedia.org/wiki/Philips_Hue) - The commercial route, via its HDMI® sync hardware.
 - [Field of view](https://en.wikipedia.org/wiki/Field_of_view) - Why any of it works, and the quantity every immersion technology in this section is ultimately buying.
 
 ## Communities and archives
@@ -1249,7 +1249,7 @@ The fuller fiction threads live in [awesome-vr](https://github.com/danielcamposr
 
 - [awesome-vr](https://github.com/danielcamposramos/awesome-vr) - Virtual reality as its own subject: headsets, the open runtimes that keep them working, standards, comfort and accessibility, and the platforms that were switched off. A headset is a stereoscope you wear, and this is where that thread continues.
 - [awesome-ar](https://github.com/danielcamposramos/awesome-ar) - Augmented reality: see-through optics, the SLAM and visual-inertial tracking that decide where the room is, the SDKs and the standards.
-- [awesome-linux-hdr](https://github.com/danielcamposramos/awesome-linux-hdr) - HDR and deep colour on Linux, from specification to photons. The EDID and InfoFrame machinery that signals 3D also signals colour depth and HDR, and both share one HDMI link budget.
+- [awesome-linux-hdr](https://github.com/danielcamposramos/awesome-linux-hdr) - HDR and deep colour on Linux, from specification to photons. The EDID and InfoFrame machinery that signals 3D also signals colour depth and HDR, and both share one HDMI® link budget.
 - [From one bit to HDR](https://github.com/danielcamposramos/awesome-linux-hdr/blob/main/colour-depth-explained.md) - Colour depth explained, from 2 colours to 281 trillion: why each step happened, the caveats, and how HDR differs from simply more bits.
 - [awesome-webxr](https://github.com/msub2/awesome-webxr) - The browser side of both, maintained separately.
 - [awesome-computer-vision](https://github.com/jbhuang0604/awesome-computer-vision) - Where the other meaning of "stereo" lives: matching, calibration and depth from two views as a research field.
@@ -1301,3 +1301,5 @@ That is deliberate, but it means some links will rot; reports are welcome.
 
 Contributions are welcome.
 Read the [contribution guidelines](contributing.md) first.
+
+HDMI®, HDMI® High-Definition Multimedia Interface and the HDMI® Logo are trademarks or registered trademarks of HDMI Licensing Administrator, Inc.

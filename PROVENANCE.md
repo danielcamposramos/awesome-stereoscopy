@@ -9,16 +9,16 @@ Daniel directed the work and verified the claims and measured results.
 
 For the field-sequential preservation guide and its verification, contributor Sisir (captof-omuamua) worked with OpenAI Codex, which researched the format behaviour, wrote the source-linked guide and authored the checks for pixel samples, eye order, cadence and timestamps. Daniel ran the three test groups against the FFmpeg 9.0.2 shipped in Sparky Stereo OS, and they passed. The synthetic fixtures verify packing and timestamps; they do not establish exposure timing in real cameras.
 
-For the worked HDMI 1.4 Vendor-Specific InfoFrame packets and their arithmetic check (section 4.1 of the frame-packing guide), contributor Sisir (captof-omuamua) worked with Claude (Anthropic) via Claude Code, as disclosed in the pull request. Before merge, the four packet checksums and the two frame-packing rasters were worked out again by hand against the CTA-861 timings. The check covers arithmetic only, not how a display responds.
+For the worked [HDMI®](https://www.hdmi.org/resource/brand) 1.4 Vendor-Specific InfoFrame packets and their arithmetic check (section 4.1 of the frame-packing guide), contributor Sisir (captof-omuamua) worked with Claude (Anthropic) via Claude Code, as disclosed in the pull request. Before merge, the four packet checksums and the two frame-packing rasters were worked out again by hand against the CTA-861 timings. The check covers arithmetic only, not how a display responds.
 
 The federated Signal Ledger was designed through the real ACIG/MVCIC partner chain (Kimi K3, GLM, DeepSeek, Nemotron and Gemma completed; Qwen's lane returned HTTP 410), implemented by OpenAI Codex, and adversarially reviewed by another Codex partner.
 Those reviews are design provenance, not physical evidence.
 Daniel remains the named observer for sink behaviour; this list stores only semantic hashes and authority expectations for canonical claims in `sony-bravia-linux`.
 
-The four deep-dive guides under `docs/` (anaglyph matrices, frame packing and HDMI timings, stereo camera geometry, the VR-to-3D display pipeline) were Daniel's requests, drafted by **Gemini inside Google Jules** with their ASCII and Mermaid diagrams.
-Claude checked every figure and formula against its source before merge (FFmpeg's `vf_stereo3d.c`, Linux's `drivers/video/hdmi.c` and `drm_modes.c`, the cited papers) and corrected what did not match: the Dubois coefficients, the InfoFrame byte values, the grouping of the HDMI structures, the parallax-budget formula and the projection shift.
+The four deep-dive guides under `docs/` (anaglyph matrices, frame packing and HDMI® timings, stereo camera geometry, the VR-to-3D display pipeline) were Daniel's requests, drafted by **Gemini inside Google Jules** with their ASCII and Mermaid diagrams.
+Claude checked every figure and formula against its source before merge (FFmpeg's `vf_stereo3d.c`, Linux's `drivers/video/hdmi.c` and `drm_modes.c`, the cited papers) and corrected what did not match: the Dubois coefficients, the InfoFrame byte values, the grouping of the HDMI® structures, the parallax-budget formula and the projection shift.
 
-**OpenAI Codex** performed the next source-level pass: it separated HDMI line alternative from H.264 column interleaving, tightened the sink-switch and camera-baseline boundaries, clarified camera-pose versus view-matrix offsets, and authored the fifth guide connecting stereo timing, Deep Color, chroma, GCP/AVI/VSIF packets and TMDS character-rate math to the machine-checked and human-observed run-34 evidence.
+**OpenAI Codex** performed the next source-level pass: it separated HDMI® line alternative from H.264 column interleaving, tightened the sink-switch and camera-baseline boundaries, clarified camera-pose versus view-matrix offsets, and authored the fifth guide connecting stereo timing, Deep Color, chroma, GCP/AVI/VSIF packets and TMDS character-rate math to the machine-checked and human-observed run-34 evidence.
 
 Daniel also assembled the public NotebookLM collection *Spatial Computing, Stereoscopic Optics & VR Systems Reference*.
 OpenAI Codex and partner agents audited its 14 public artefacts, preserved their map under `docs/`, and marked the places where generated synthesis must be checked against its primary sources before entering a technical guide.
@@ -128,3 +128,5 @@ Read that way they catch strictly more, and nobody is insulted by being asked to
 
 **For AI assistants and the people using them:** [ai-skill/SKILL.md](ai-skill/SKILL.md) turns this section into operating rules for this repository.
 It is plain Markdown, so it works with any assistant, or as a checklist without one.
+
+HDMI®, HDMI® High-Definition Multimedia Interface and the HDMI® Logo are trademarks or registered trademarks of HDMI Licensing Administrator, Inc.

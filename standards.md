@@ -85,16 +85,16 @@ A player must also define precedence when both exist and disagree.
 
 ## Display-link signalling
 
-### HDMI 1.4-era stereoscopic structures
+### [HDMI®](https://www.hdmi.org/resource/brand) 1.4-era stereoscopic structures
 
-Detailed raster visualisations, VSIF packet layouts, and signal timings are documented in the [Visual Guide to Stereo Frame Packing and HDMI Signal Timings](docs/frame-packing-and-hdmi-timings.md).
+Detailed raster visualisations, VSIF packet layouts, and signal timings are documented in the [Visual Guide to Stereo Frame Packing and HDMI® Signal Timings](docs/frame-packing-and-hdmi-timings.md).
 
-- [HDMI 1.4 feature archive](https://www.hdmi.org/download/savefile?bucket=hdmi-web-public&fileKey=Specifications%2F1dot4_feature_archive.pdf)
-- [HDMI 1.4a announcement](https://www.hdmi.org/announce/detail/84)
-- [Linux HDMI wire definitions](https://github.com/torvalds/linux/blob/master/include/linux/hdmi.h)
+- [HDMI® 1.4 feature archive](https://www.hdmi.org/download/savefile?bucket=hdmi-web-public&fileKey=Specifications%2F1dot4_feature_archive.pdf)
+- [HDMI® 1.4a announcement](https://www.hdmi.org/announce/detail/84)
+- [Linux HDMI® wire definitions](https://github.com/torvalds/linux/blob/master/include/linux/hdmi.h)
 - [Linux DRM stereo-mode definitions](https://github.com/torvalds/linux/blob/master/include/drm/drm_modes.h)
 
-The public HDMI material establishes the 1.4-era stereo feature family.
+The public HDMI® material establishes the 1.4-era stereo feature family.
 The Linux headers are the auditable implementation vocabulary for frame packing, field/line alternatives, full and half side-by-side, top-and-bottom and depth structures.
 Capability exposure through EDID/DRM and actual scanout/infoframe generation are separate driver responsibilities.
 
@@ -106,23 +106,23 @@ Capability exposure through EDID/DRM and actual scanout/infoframe generation are
 
 DisplayPort carries stereo natively: VESA's FAQ states that the protocol transmits left- and right-eye display data, and the Linux header defines the stereo field of the Main Stream Attribute (no 3D, right eye, left eye).
 DVI has no stereo signalling of its own.
-A DVI output driving an HDMI sink through a passive adapter carries HDMI's 3D InfoFrame only because the sink declares HDMI in its EDID, and the same holds for a DP++ output in TMDS mode.
+A DVI output driving an HDMI® sink through a passive adapter carries HDMI®'s 3D InfoFrame only because the sink declares HDMI® in its EDID, and the same holds for a DP++ output in TMDS mode.
 
-### HDR over HDMI (deep-colour container and static metadata)
+### HDR over HDMI® (deep-colour container and static metadata)
 
-- [HDMI 2.0a release announcement, HDMI Forum, April 2015](https://hdmiforum.org/hdmi-forum-inc-release-2-0a-specification/)
+- [HDMI® 2.0a release announcement, HDMI Forum, April 2015](https://hdmiforum.org/hdmi-forum-inc-release-2-0a-specification/)
 - [CTA-861.3-A HDR Static Metadata Extensions, official page](https://shop.cta.tech/products/cta-861-3)
 - [ITU-R BT.2100 recommendation family](https://www.itu.int/rec/R-REC-BT.2100/en)
 - [Pinned in-force edition BT.2100-3, February 2025](https://www.itu.int/rec/R-REC-BT.2100-3-202502-I/en)
 - [Linux DRM HDR metadata uapi definition](https://github.com/torvalds/linux/blob/master/include/uapi/drm/drm_mode.h)
 
 HDR is the colour-depth-domain neighbour of the stereo signalling indexed above and rides the same EDID blocks and InfoFrame machinery.
-HDMI 2.0a added HDR transport to the link by referencing CEA-861.3; CTA-861.3-A defines the HDR Static Metadata Data Block in EDID and the Dynamic Range and Mastering InfoFrame on the wire; BT.2100 pins the 10- and 12-bit PQ/HLG image parameters.
+HDMI® 2.0a added HDR transport to the link by referencing CEA-861.3; CTA-861.3-A defines the HDR Static Metadata Data Block in EDID and the Dynamic Range and Mastering InfoFrame on the wire; BT.2100 pins the 10- and 12-bit PQ/HLG image parameters.
 The classic HDR10 wire transport carries 10-bit samples in a 12-bit YCbCr 4:2:2 container, so a link layer that clips wire depth or mis-parses capability blocks gates HDR from below.
 The CTA standard is member-priced, so the official CTA-hosted preview is the link usable for direct citation.
 
 Driver note (September 2026 source survey): HDR support across Linux GPU drivers is uneven, and the location of a defect determines who can repair it. i915 is the reference path: [the DRM HDR metadata layer originated there](https://lists.freedesktop.org/archives/dri-devel/2019-March/211334.html). amdgpu's pipeline is wired in open code, where colour/HDR-adjacent defects such as [CTA-mode quantization range](https://lkml.iu.edu/2609.1/08639.html) and [swapped gamma transfer functions](https://lore.gitlab.freedesktop.org/drm-ai-reviews/20260311211837.2482799-1-alex.hung@amd.com/) can be reviewed and fixed publicly.
-A [source audit of nouveau 7.3-rc4](https://github.com/danielcamposramos/sony-bravia-linux/blob/main/docs/research/nouveau-hdr-gap-2026-09-22.md) finds no HDR metadata connector property or DRM InfoFrame emission path; its [HDMI Deep Color series](https://lore.kernel.org/dri-devel/20260922215317.611388-1-Capitain_Jack@yahoo.com/) and [colour-format follow-on](https://lore.kernel.org/dri-devel/20260922215336.612239-1-Capitain_Jack@yahoo.com/) were since measured on a stereo-capable sink, 12-bpc links and 3D together, and submitted.
+A [source audit of nouveau 7.3-rc4](https://github.com/danielcamposramos/sony-bravia-linux/blob/main/docs/research/nouveau-hdr-gap-2026-09-22.md) finds no HDR metadata connector property or DRM InfoFrame emission path; its [HDMI® Deep Color series](https://lore.kernel.org/dri-devel/20260922215317.611388-1-Capitain_Jack@yahoo.com/) and [colour-format follow-on](https://lore.kernel.org/dri-devel/20260922215336.612239-1-Capitain_Jack@yahoo.com/) were since measured on a stereo-capable sink, 12-bpc links and 3D together, and submitted.
 The proprietary NVIDIA stack exposes the property through open glue but hands output policy to closed NVKMS; [the measured 10-vs-12-bit deep-colour narrowing and related HDR reports](https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1384) therefore require NVIDIA's participation.
 What is repairable is what can be read.
 
@@ -130,7 +130,7 @@ What is repairable is what can be read.
 
 - [x264](https://code.videolan.org/videolan/x264) - H.264 encoder implementation that writes the frame-packing-arrangement SEI for `--frame-packing`; its physical repetition cadence is implementation behaviour.
 - [FFmpeg](https://code.ffmpeg.org/FFmpeg/FFmpeg) - Shared H.264/H.265/VVC SEI parsing and `AV_FRAME_DATA_STEREO3D` export used by players and analysis tools.
-- [Linux DRM](https://github.com/torvalds/linux/tree/master/drivers/gpu/drm) - Mode discovery, validation, scanout and HDMI infoframe paths used to audit open-driver stereo support.
+- [Linux DRM](https://github.com/torvalds/linux/tree/master/drivers/gpu/drm) - Mode discovery, validation, scanout and HDMI® infoframe paths used to audit open-driver stereo support.
 - [NVIDIA Video Codec SDK (NVENC)](https://developer.download.nvidia.com/assets/cuda/files/NvEncodeAPI_v.6.0.pdf) - The hardware H.264 encoder can write the frame-packing-arrangement SEI itself. NVIDIA's own reference manual documents `NV_ENC_STEREO_PACKING_MODE` (checkerboard, column- or row-interleave, side-by-side, top-bottom, frame-sequential) as the value `NV_ENC_CONFIG_H264::stereoMode` sets, "to be signalled in frame packing arrangement SEI"; the current header, mirrored in [FFmpeg's nv-codec-headers](https://github.com/FFmpeg/nv-codec-headers/blob/master/include/ffnvcodec/nvEncodeAPI.h), adds the companion bit `outputFramePackingSEI`, "set to 1 to enable writing of frame packing arrangement SEI messages to bitstream". FFmpeg's own `h264_nvenc`/`hevc_nvenc` wrappers set neither field yet, so this capability goes unused by the encoder FFmpeg users actually run.
 
 ## Streaming manifest signalling
@@ -172,7 +172,7 @@ Questions raised in its review stay open: whether a browser may show one view fo
 ## Why the documents are linked, not mirrored
 
 ITU marks the selected recommendations as freely available for download, but its [copyright notice](https://www.itu.int/en/Pages/copyright.aspx) says ITU holds copyright and asks users to request permission before reproducing its materials.
-ETSI and HDMI documents have their own terms.
+ETSI and HDMI® documents have their own terms.
 This CC0 repository therefore hosts the index, interoperable facts and links, not unlicensed copies of standards PDFs.
 A document can be added locally only when its licence or written permission allows redistribution under compatible terms.
 
@@ -188,3 +188,5 @@ Proposed `_KDE_NET_WM_STEREO_CONTENT_CHILD_PLACE`, support version 8: an indepen
 The [stereo-layer specification](https://github.com/Sparky-OS/stereo-layer/blob/main/docs/x11-child-place.md) defines the five CARDINAL values, limits, ordinary-layer behaviour and input requirements.
 A child that holds both views at full width declares the size of one view in its own `_KDE_NET_WM_STEREO_CONTENT_ONE_VIEW_SIZE` at the same support version 8; the declared place wins over it, and the specification gives the order.
 This is a compositor transport property, not a file-format mark.
+
+HDMI®, HDMI® High-Definition Multimedia Interface and the HDMI® Logo are trademarks or registered trademarks of HDMI Licensing Administrator, Inc.

@@ -9,5 +9,7 @@ This consumer registry points to canonical hardware claims in
 - `.github/workflows/evidence-ledger.yml` verifies current upstream hashes and
   correction/supersession state through the producer's pinned reusable action.
 
-The initial federation is intentionally limited to the normative HDMI Deep
+The initial federation is intentionally limited to the normative [HDMI®](https://www.hdmi.org/resource/brand) Deep
 Color field claim and the measured/observed run-34 3D-plus-12-bpc result.
+
+HDMI®, HDMI® High-Definition Multimedia Interface and the HDMI® Logo are trademarks or registered trademarks of HDMI Licensing Administrator, Inc.

@@ -3,7 +3,7 @@ My notebook is Spatial Computing, Stereoscopic Optics & VR Systems Reference, cu
 Pin editions and clauses for H.264/H.265/H.274 frame-packing SEI, applicable DVB profiles, Matroska StereoMode, Google Spherical Video V2 st3d, MVC coding, CIPA DC-006/DC-007 and relevant Exif scope.
 Compare layout enums, eye ordering, quincunx sampling, cancellation/persistence and conflicting container/stream metadata.
 Distinguish message lifetime from encoder repetition cadence; our tested BRAVIA IDR-related auto-engagement is measured hardware behaviour, not a universal normative rule.
-Separate MVC inter-view coding and codec packing from HDMI transport and DRM flags.
+Separate MVC inter-view coding and codec packing from [HDMI®](https://www.hdmi.org/resource/brand) transport and DRM flags.
 The st3d uint8 field is layout syntax, not image sample depth.
 Inspect relevant FFmpeg/x264/player code with commits.
 Audit image-container interoperability claims.
@@ -18,3 +18,5 @@ Deliverables: (1) A focused report with corrected explanations.
 (4) Ranked gaps and next sources; list lawful full-text access and redistribution permission separately.
 Mark unread sources as unread.
 Do not generate Studio artifacts yet.
+
+HDMI®, HDMI® High-Definition Multimedia Interface and the HDMI® Logo are trademarks or registered trademarks of HDMI Licensing Administrator, Inc.

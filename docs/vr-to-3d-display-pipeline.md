@@ -6,7 +6,7 @@ This reference document details the architecture, buffer extraction mechanisms, 
 
 ## 1. High-Level Pipeline Architecture
 
-The display side supplies each eye's projection before the engine renders (an off-axis frustum meeting the other eye's at the screen plane), the engine renders both eyes with it, and the bridge packs the finished pair for HDMI scanout.
+The display side supplies each eye's projection before the engine renders (an off-axis frustum meeting the other eye's at the screen plane), the engine renders both eyes with it, and the bridge packs the finished pair for [HDMI®](https://www.hdmi.org/resource/brand) scanout.
 Placing the HUD and menus at zero parallax needs the engine's cooperation: a module inside the engine can do it, while a runtime driver only ever sees the finished eyes.
 
 ```
@@ -154,4 +154,6 @@ Crosshairs, health bars, and menus must be rendered at the zero-parallax plane (
 
 - Valve Software, [OpenVR](https://github.com/ValveSoftware/openvr): `IVRDisplayComponent::GetProjectionRaw`, `IVRScreenshots`.
 - Khronos Group, *OpenXR 1.1 Specification*: [`XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO`](https://registry.khronos.org/OpenXR/specs/1.1/man/html/XrViewConfigurationType.html) (view 0 left, view 1 right).
-- sony-bravia-linux, [From a VR engine to a 3D display: the formula](https://github.com/danielcamposramos/sony-bravia-linux/blob/main/tools/vr-stereo-spectator/FORMULA.md) and [dual-surface HDMI 3D notes](https://github.com/danielcamposramos/sony-bravia-linux/blob/main/docs/dual-surface-hdmi-3d.md), 2026.
+- sony-bravia-linux, [From a VR engine to a 3D display: the formula](https://github.com/danielcamposramos/sony-bravia-linux/blob/main/tools/vr-stereo-spectator/FORMULA.md) and [dual-surface HDMI® 3D notes](https://github.com/danielcamposramos/sony-bravia-linux/blob/main/docs/dual-surface-hdmi-3d.md), 2026.
+
+HDMI®, HDMI® High-Definition Multimedia Interface and the HDMI® Logo are trademarks or registered trademarks of HDMI Licensing Administrator, Inc.

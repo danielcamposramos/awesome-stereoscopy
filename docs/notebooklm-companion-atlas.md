@@ -53,5 +53,7 @@ The atlas exposes genuine gaps without requiring the root lists to become monoli
 3. `awesome-vr`: a near-eye optical stack guide covering Fresnel and pancake optics, polarization passes, efficiency, ghosting, eye box, and eye relief.
 4. `awesome-vr`: separate guides for Lighthouse tracking and for late-stage reprojection versus motion smoothing.
 
-The HDMI/SEI/Matroska lane is already documented in [`standards.md`](../standards.md) and the [frame-packing](frame-packing-and-hdmi-timings.md) and [Deep Color](stereo-deep-colour-link-budget.md) guides.
+The [HDMI®](https://www.hdmi.org/resource/brand)/SEI/Matroska lane is already documented in [`standards.md`](../standards.md) and the [frame-packing](frame-packing-and-hdmi-timings.md) and [Deep Color](stereo-deep-colour-link-budget.md) guides.
 New material there should close a specific source-backed gap rather than restate the atlas.
+
+HDMI®, HDMI® High-Definition Multimedia Interface and the HDMI® Logo are trademarks or registered trademarks of HDMI Licensing Administrator, Inc.

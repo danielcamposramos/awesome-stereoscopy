@@ -13,7 +13,7 @@ A codec can describe their packing, a container can carry layout metadata, a pla
 Agreement at one layer does not certify the next.
 Use the [standards index](../../standards.md) for pinned codec/container/link references and the [anaglyph guide](../../docs/anaglyph-math-and-matrices.md) for display/glasses-dependent colour matrices.
 
-CIPA still-image standards and Exif are not prescriptions for a headset's folded optics, nor guarantees of left/right synchronization over HDMI.
+CIPA still-image standards and Exif are not prescriptions for a headset's folded optics, nor guarantees of left/right synchronization over [HDMI®](https://www.hdmi.org/resource/brand).
 HDR transfer characteristics and colour depth are likewise separate from the polarization mechanisms used to steer light inside a near-eye display.
 
 ## Faraday rotation
@@ -58,3 +58,5 @@ The [Hoffman et al. study](https://www.microsoft.com/en-us/research/publication/
 Use this primer to organize source discovery and explain the distinctions.
 Before using a concrete optical design, retrieve its original layout, coordinate conventions, materials, tolerances and measured results.
 The accompanying [artifact corrections](../../docs/notebooklm/artifact-corrections.md) identify the exported claims that need those checks.
+
+HDMI®, HDMI® High-Definition Multimedia Interface and the HDMI® Logo are trademarks or registered trademarks of HDMI Licensing Administrator, Inc.
