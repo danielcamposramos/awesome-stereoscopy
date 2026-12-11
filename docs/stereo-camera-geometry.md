@@ -86,6 +86,23 @@ block-beta
     style P3 fill:#ddf,stroke:#333
 ```
 
+### 2.1 The display's limit, the scene's cameras, and the frame
+
+[![Seen from above: the limit at the display with its front and back limits; the two cameras of a 3D scene meeting at the plane of zero parallax; an element in front of a framed screen cut at the edge for one eye; the same element whole in a headset](images/depth-limit-and-scene-cameras.png)](images/depth-limit-and-scene-cameras.svg)
+
+Two quantities are easily taken for one.
+
+- **The limit at the display** is how much negative and positive parallax the screen may show: how far in front of it and behind it content may appear. It is measured at the screen, and it belongs to the display and to the person looking at it.
+- **The camera separation inside a 3D scene** is measured in the scene's own units. It is chosen so that the scene's nearest and farthest points land inside the display's limit, with the plane of zero parallax where the scene meets the screen; section 3.2 works that from a depth range to a baseline. So it is a result of the limit, not the limit itself.
+
+**The frame.**
+An element with negative parallax near the edge of a framed screen is cut by a frame that lies behind it: one eye loses a part that the other still sees, and the two eyes no longer receive the same picture of it.
+This is the stereo window violation, and it is why content for a 3D TV, monitor or cinema screen is kept at or behind the screen plane where it meets the edge.
+
+**A headset.**
+A window or an object floating in a headset has no frame at its depth: the display's own edge lies far out in the field of view.
+The same element reaches both eyes whole, so there is more room in front than a framed screen allows.
+
 ---
 
 ## 3. Mathematical Calculations for Camera Baseline
