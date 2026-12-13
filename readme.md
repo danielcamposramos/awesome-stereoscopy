@@ -1075,6 +1075,7 @@ Their two eyes leave through OpenVR or OpenXR, the same route an OpenVR display 
 - [UEVR](https://github.com/praydog/UEVR) - Turns on Unreal Engine's own stereo rendering in games built on versions 4.8 to 5.4, with native stereo, synchronized sequential and alternate-frame modes. Source-available, not open source: its licence reserves all rights.
 - [REFramework](https://github.com/praydog/REFramework) - The same author's MIT-licensed mod platform for Capcom's RE Engine, with VR for the games built on it.
 - [uuvr](https://github.com/Raicuparta/uuvr) - Universal VR for Unity games, GPL-3.0; latest release v0.4.0, July 2025.
+- [PortXR](https://github.com/EncidXVII/PortXR) - One mod for three engines, GPL-3.0, by EncidXVII: it goes inside a shipped Unity, Unreal Engine (4.22 to 5.6) or Godot 4 game and renders it in stereo for a headset, at real scale or as a 3D picture on a large virtual screen. In early access since November 2026; Unreal Engine support and Linux, through Proton, are experimental.
 
 ### The cheapest working path
 
