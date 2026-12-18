@@ -15,3 +15,5 @@
 ^https?://(www\.)?sview\.ru/
 # times out from GitHub's runners (twice on 2026-10-07); loads from elsewhere in about five seconds, checked by script the same day
 ^https?://(www\.)?digitalreviews\.net/
+# certificate not trusted by GitHub's runners (the chain ends at emSign Root CA - G1; twice on 2026-12-18); from elsewhere the page answers 200 with a verified certificate, checked by script the same day
+^https?://(www\.)?ks\.uiuc\.edu/
