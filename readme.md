@@ -742,6 +742,11 @@ Later specifications [continue to reference and rely on HDMI® 1.4b](https://hdm
 What ended around 2016-2017 is the implementation in consumer panels, not the standard that carries it.
 That asymmetry is this list's argument in one sentence: the pipe was never sealed; the industry simply stopped sending water through it.
 
+The open drivers show the same from the source's side.
+AMD's open Linux driver has carried the HDMI® 2.1 fixed-rate link since Linux 7.2, [switched off by default](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/gpu/drm/amd/include/amd_shared.h?h=v7.2#n290), and Linux 7.4 [switches it on](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c?h=v7.4#n224).
+Its [Vendor-Specific InfoFrame builder](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/gpu/drm/amd/display/modules/info_packet/info_packet.c?h=v7.4#n535) still writes the HDMI® 1.4 identifier `0x000C03` and the 3D structure code from the stream's stereo format, and never asks which link carries the picture.
+The link changed; the 3D signalling was kept as it is.
+
 The Linux lineage is equally short and recoverable.
 Mainline's HDMI® stereoscopy came from Alastair Bridgewater's 2017 nouveau series ([patch 5/6 and discussion](https://lists.freedesktop.org/archives/dri-devel/2017-January/130144.html), [v2 cover letter](https://lists.freedesktop.org/archives/dri-devel/2017-March/137040.html)): his attempt to delete the mandatory-stereo table was dropped after Damien Lespiau cited the HDMI® 1.4a "shall support" language, the frame-packing failures were traced to nouveau's own timing, and the merged series fixed them with the `CRTC_STEREO_DOUBLE` transform in `drm_mode_set_crtcinfo()`.
 That 2017 work is why stock nouveau drives a 2011 BRAVIA in full-resolution frame packing today, and its missing counterpart inside amdgpu DC is the open port.
